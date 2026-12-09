@@ -1,136 +1,193 @@
 <div align="center">
 
-<h1><i>ajar</i></h1>
+# *ajar*
 
-<h3>Some doors are meant to be found.</h3>
+### *Some doors are meant to be found.*
 
-<p>A 30-second horror film you don't watch, you <b>walk through</b>. Your cursor is a dying lantern in a dark house,<br/>
-and something is in the house with you. You only ever see it when you aren't looking.</p>
+> *"Constable R. Hale, called to No. 9 Ashgrove Lane at a quarter to midnight, found the front door open 'about a hand's width' and an oil lamp lit in the hall. Nine names are written in the visitor's register. Every one of them is struck out in red ink. Line 10 is empty."*
 
-<p><b>React 19</b> · <b>TypeScript</b> · <b>Vite</b> · <b>WebGL2</b> · <b>Web Audio</b> · <b>zero animation libraries</b></p>
+A 30-second psychological horror film you don't watch — **you walk through it**.  
+Your cursor is a dying lantern in a pitch-black house, and something is inside with you.  
+**You only ever see it when you aren't looking.**
+
+**React 19** · **TypeScript** · **Vite** · **WebGL2** · **Web Audio** · **zero animation libraries**
 
 </div>
 
-## Run it
+---
+
+## Contents
+
+1. [Enter the house](#enter-the-house)
+2. [Act I — The walk (Chapters I–VI)](#act-i--the-walk-chapters-ivi)
+3. [Act II — The case file (Folios VII–XIII)](#act-ii--the-case-file-folios-viixiii)
+4. [What makes it frightening](#what-makes-it-frightening)
+5. [How it was built](#how-it-was-built)
+6. [Design system & typography](#design-system--typography)
+7. [Phones, accessibility & safety](#phones-accessibility--safety)
+8. [Project structure](#project-structure)
+9. [Customise](#customise)
+10. [Credits](#credits)
+
+---
+
+## Enter the house
 
 ```bash
-npm install        # also installs the fonts
-npm run dev        # → http://localhost:5173
+npm install        # installs React and the self-hosted fonts
+npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
 ```
 
-The frames are already in `public/frames`. To use a different film, replace `source/film.mp4` and run `npm run frames` (needs ffmpeg; on Windows use Git Bash).
+The **359 WebP frames** (`public/frames/desktop` and `public/frames/mobile`) are already extracted. If you replace `source/film.mp4`, run `npm run frames` (requires `ffmpeg` and `bash`; on Windows use Git Bash).
 
-## The walk
+> [!WARNING]
+> **Sound is off by default** — toggle **Sound on** in the corner when you enter. Everything you hear—creaking floorboards, breathing behind you, a quickening heartbeat, an out-of-tune music box, and the final door slamming shut—is synthesised live in your browser with **zero audio files**.
 
-| | Chapter | What happens |
+---
+
+## Act I — The walk (Chapters I–VI)
+
+The hero (`src/hero/AjarHero.tsx`) is pinned for **`1000vh`**. Scroll doesn't play the film linearly—it maps through a **beat curve** (`BEATS` in `src/hero/config.ts`) that pauses where something is waiting to be discovered. At the doors, **the scroll physically grows heavy**, as though something on the other side is pushing back.
+
+| Chapter | Film time | What waits in the dark |
 |:---:|:---|:---|
-| **I** | The corridor | **Something stands at the end of the hall**, in front of the keyhole, with pale eyes. It's only there when your light points away from it. Shine the light on it and it's gone, and each time it comes back it's a little closer. Words are **scratched into the walls**, and they change once you look away: *don't knock* becomes *don't look back*. At the door, your light dies. Blackness, a heartbeat, then ***Look closer.*** |
-| **II** | The keyhole | Something on the other side **drags your light** and the whole frame into the keyhole, until gold pours over everything. |
-| **III** | The drowned room | The water ripples under your cursor. **The reflection is wrong:** a figure stands in the water with nothing above it, and the upside-down words read *it is behind you*. |
-| **IV** | The door | The doors open by themselves: ***It was never locked.*** The lens splits and bends. |
-| **V** | The library | **Eyes in the shelves**, blinking, and closing when your light comes near. ***Not every shelf is a shelf.*** A bookcase slides aside. |
-| **VI** | The light | **The orb has an eye, and it follows your light.** The hall's lamps go out one by one while you stand there. The title won't sit still. **Touch the light** and the eye opens wide, every lamp dies and you fall into the dark. |
+| **I · The corridor** | `0.0s – 7.2s` | You arrive in near-darkness with a sputtering lantern. **Something stands at the end of the hall** in front of the keyhole, with pale eyes. It fades in only when your light looks away—shine your lantern on it and it vanishes, only to return **a little closer** each time. Words scratched into the walls shift once you look away: *`don't knock.`* becomes *`don't look back.`* At the door your light dies. Blackness, a heartbeat, then: ***Look closer.*** |
+| **II · The keyhole** | `7.2s – 10.6s` | Something on the other side **drags your light**—and the entire frame—through the keyhole until warm gold floods the screen. |
+| **III · The drowned room** | `10.6s – 16.4s` | A flooded ballroom under cold moonlight. Moving your cursor ripples the water. **The reflection is wrong:** a figure stands in the water beneath nothing at all, and the upside-down text in the ripples reads ***`it is behind you`***. |
+| **IV · The door** | `16.4s – 19.8s` | The double doors swing open by themselves: ***It was never locked.*** As tension spikes, the lens splits and bends. |
+| **V · The library** | `19.8s – 23.4s` | **Pairs of eyes glint between the shelves**, blinking and snapping shut when your lantern nears them. Whispers warn *`every book here is about you`*—then rewrite themselves to *`you are the last chapter`*. ***Not every shelf is a shelf.*** A bookcase grinds aside. |
+| **VI · The light** | `23.4s – 29.9s` | A round hall lit by eight lamps and a glowing orb. **Inside the orb is an eye** that tracks your light and blinks. As you linger, the hall's lamps die one by one. **Touch the light**: the iris dilates wide, every lamp goes black, and you fall through. |
 
-The film pauses at each discovery and moves quickly between them. **At the doors the scroll gets heavy**, as if something on the other side is pushing back.
+---
 
-## Act II — The case file
+## Act II — The case file (Folios VII–XIII)
 
-Touch the light and the screen **burns white**. You come out of the dark into daylight, onto the police file of the house you just walked through. It's printed on paper and marked in red ink, light enough to read comfortably, and it gets darker on purpose only twice.
+Touch the orb and the screen **burns white**. You step out of the darkness into cold daylight, onto the **1931 police dossier of No. 9, Ashgrove Lane** (`src/archive/`). It is printed on bone paper and marked in red ink—numbered continuously from the film's six chapters (**VII – XIII**).
 
-There are no section headings. Every word belongs to something in the file: a ledger, a stamp, a strip of tape, a pencil sum, a pinned card. The bar only shows the folio number, carrying on from the film's chapters (VII – XIII).
-
-| | Folio | What happens |
+| Folio | File | What the ink reveals |
 |:---:|:---|:---|
-| **VII** | The register | The screen burns white, and the house's register of visitors is lying there. Red ink strikes out the nine names one by one. Line 10 is empty. In the margin: *you are the tenth.* |
-| **VIII** | The newspaper | *The Ashgrove Evening Herald*, March 1931, lands big and settles: a **family of four vanishes**. A red pen circles the open door and the lit window, and writes *the door was never closed* and *who lit this?* |
-| **IX** | The darkroom | Safelight red. A strip of masking tape in grease pencil: *Roll 7 — Hale. 12 exposed, 4 printed. They came out wrong.* The prints slide past on a wire and develop; on the family portrait, a ring finds **the figure in the doorway behind them**. |
-| **X** | The plan | A blueprint draws itself, with the surveyor's title block in the corner. In the margin, a sum in red pencil: **12 + 1 = 13**, the 13 circled hard. The red route of your walk ends in Room 13. Two knocks. |
-| **XI** | The witnesses | A police statement, a telegram sent *five days after the family vanished*, a letter home and the keyhole photograph land on the desk. **The same words are underlined in each**, and a red thread pulls tight between them. |
-| **XII** | The rules | An index card pinned inside the front door. The same hand writes one rule per scroll. Rule 5, *do not answer*, is struck out: ***It already knows your name.*** Then black: *It has always known.* |
-| **XIII** | The door | The doorway from the film, full screen, and a strip torn from the register: line 9 struck out, **line 10 writes itself** with your device's clock (*"You — Wednesday, 5.20 in the evening"*). Come near and two eyes open in the gap. Go in and it **slams**, and you're carried back to the start of the film. |
+| **VII** | **The register** (`Burn.tsx`) | The visitor's register of *No. 9, Ashgrove Lane* lies open from 1931 to 2019. Red ink strikes out all nine names one by one (*only three ever had a time written under "Came out"*). Line 10 is blank. In the margin: ***`you are the tenth.`*** |
+| **VIII** | **The newspaper** (`FrontPage.tsx`) | *The Ashgrove Evening Herald* (Tuesday, March 3, 1931) lands on the desk: **a family of four vanishes**—supper laid, front door ajar *"about a hand's width"*, cellar search halted *"on account of the stairs"*. A red pen circles the open door (*`the door was never closed`*) and the upstairs window (*`who lit this?`*). |
+| **IX** | **The darkroom** (`Darkroom.tsx`) | Safelight red. Masking tape in grease pencil reads: *`Roll 7 — Hale. 12 exposed, 4 printed. They came out wrong.`* Five prints slide along a wire and develop out of white paper—ending on the Pryce family portrait, where a red ring finds **a figure standing in the doorway behind them**. |
+| **X** | **The plan** (`FloorPlan.tsx`) | The 1929 surveyor's blueprint draws itself room by room. In the margin, a sum in red pencil: **`12 + 1 = 13`**, with **13** circled hard. The red trace of your own walk ends inside **Room 13**—followed by **two knocks** from the other side. |
+| **XI** | **The witnesses** (`Witnesses.tsx`) | A police statement, a telegram sent *five days after the family vanished*, a letter home, and a keyhole photograph land on the desk. **The same words are underlined in each**, and a red thread pulls taut between them. |
+| **XII** | **The rules** (`Rules.tsx`) | An index card pinned inside the front door. The camera leans in as the same hand writes five rules (*Never knock. If the light goes out, stand still and count to ten. Don't count the stairs...*). Rule 5 (*do not answer*) is struck through: ***`It already knows your name.`*** Then the lights cut out. |
+| **XIII** | **The door** (`FinalDoor.tsx`) | The glowing doorway from the drowned room stands full-screen beside a torn strip of the register. Line 10 types itself using **your real local clock** (*`"You — Wednesday, 6.01 in the evening"`*—nothing is stored or sent). Step near and **two eyes open in the gap**. Step through: **the door slams**, the screen shakes, and the page rewinds all the way back to **Chapter I**. |
 
-Nothing is stored or sent; the log only reads your clock.
+---
 
 ## What makes it frightening
 
-| Part | How it works |
-|:---|:---|
-| **The dying lantern** | The film is shown in near-darkness. Your light sputters, and now and then it cuts out for a moment (never faster than about twice a second). When nobody holds it, it wanders. |
-| **The figure** | A silhouette drawn in the shader, standing in cold mist in front of the keyhole. It fades in slowly when your light is away and vanishes instantly when the light finds it. |
-| **The reflection** | The same figure, upside down in the water, broken up by your ripples. |
-| **Eyes and lamps** | Glints placed in the gaps between books; they close as your light approaches. The hall's eight lamps are dimmed one by one. |
-| **The eye in the orb** | An iris drawn inside the glass: it follows your light, blinks, and dilates when you touch it. |
-| **Fear** | A tension curve through the film drives the breathing darkness at the edges, the split and bent lens, and the sound. |
-| **The page notices you** | Stay still for 10 seconds and *you stopped.* appears under your light. Switch tabs and the title becomes *come back…* |
-| **Sound** *(off by default)* | Synthesised live: creaking floorboards, breathing close by, a heartbeat that quickens, a rising drone, silence before every scare and then a hit, a broken music box in the library, and the orb whispering when you touch it. |
-| **Kind to everyone** | Flicker stays slow (no strobing), nothing is gory, and people who ask their device for reduced motion get a calmer version without the jolts. |
+* **The dying lantern:** The film plays in near-darkness. Your light sputters and periodically cuts out; if you let go of the cursor, it drifts blindly through the dark.
+* **Peripheral dread:** The silhouette in the corridor (`u_figure`) and the whispers (`WHISPERS` in `src/hero/config.ts`) are programmed to react to your attention—**whispers rewrite themselves after your light leaves them**, and the figure retreats the moment you look directly at it.
+* **The wrong reflection:** In the drowned room, `u_rfigure` draws an inverted silhouette inside your water ripples with nothing standing above the waterline.
+* **The page notices you:** Stand still in the dark for 10 seconds and ***`you stopped.`*** whispers beneath your lantern. Switch browser tabs and the tab title changes to ***`come back…`***.
+* **Live procedural audio (`src/hero/sound.ts`):** Room tone, floorboard creaks tied to scroll velocity, water drips, a rising fear drone, a heartbeat that accelerates with the tension curve, silence right before a scare (`duck` node), pen scratches across paper, cellar footsteps, two knocks, and a heavy door slam.
 
-## The look
+---
 
-- **Type, the film:** **IM Fell English**, digitised from type cut in the 1670s. It looks printed, old and slightly uneven: the voice of a house that has kept a secret. The small-caps cut is used for labels.
-- **Type, the case file:** a newspaper's **UnifrakturMaguntia** blackletter masthead, **Old Standard TT** for headlines and columns, **Special Elite** for the typewriter, and IM Fell italic for the handwriting.
-- **Case file palette:** bone paper `#ece3d0`, red ink `#b3261e`, blueprint blue `#173a68`, safelight red.
-- **Palette:** near-black `#07080b`, parchment `#efe3cc`, candle `#ffcf8a`. The film supplies the moonlight blues.
-- **Contents:** the six chapters sit at the bottom like a book's contents (I – VI), next to the film's timecode.
+## How it was built
 
-## Project map
+One `requestAnimationFrame` loop in `AjarHero.tsx` drives the film without triggering React re-renders while you scroll:
 
+```mermaid
+flowchart LR
+  S["Scroll + Tension Curve"] --> P["p (with heavy resistance at doors)"]
+  P --> B["BEATS -> film time t (0..29.92s)"]
+  B --> F["FrameStore.get() -> nearest decoded WebP"]
+  I["Pointer / Idle Light + Fear Curve"] --> U["Shader Uniforms<br/>u_lamp, u_figure, u_eyes, u_eye, u_fear, u_pull"]
+  F --> G["WebGL2 Single-Pass Fragment Shader"]
+  U --> G
+  B --> A["Web Audio Synthesizer (sound.ts)"]
+  B --> D["DOM Variables + Whispers (text -> alt)"]
 ```
+
+* **Progressive frame streaming (`FrameStore.ts`):** Loads every 8th frame first so you can enter the corridor almost immediately, then fills in every 4th, 2nd, and remaining frame in the background using `createImageBitmap`.
+* **Single-pass WebGL2 shader (`src/hero/shaders.ts`):** Packs hidden whispers into the red channel and mirrored water reflections into the green channel of `u_text`, then composites the dying lantern, silhouette, reflection, blinking shelf eyes, dying hall lamps, tracking orb iris, chromatic lens split (`u_fear`), breathing darkness (`u_breath`), and keyhole pull (`u_pull`) in one pass.
+* **Real-time case file (`src/archive/`):** Uses `IntersectionObserver`, scroll-pinned progress (`--sp` in `src/lib/scroll.ts`), SVG path-length ink strokes, CSS variable paper development, and live DOM geometry tracking for the red witness thread.
+
+---
+
+## Design system & typography
+
+| Surface | Fonts | Palette |
+|:---|:---|:---|
+| **Act I — The film** | **IM Fell English** & **IM Fell English SC** (cut in the 1670s—uneven, printed, like a house keeping a secret) | Near-black `#07080b`, parchment `#efe3cc`, candle `#ffcf8a`, cold moonlight |
+| **Act II — The case file** | **UnifrakturMaguntia** (blackletter masthead), **Old Standard TT** (editorial columns), **Special Elite** (typewriter), **IM Fell Italic** (handwriting) | Bone paper `#ece3d0`, red ink `#b3261e`, blueprint blue `#173a68`, darkroom safelight red |
+
+---
+
+## Phones, accessibility & safety
+
+* **Phones:** Uses the 720px frame set (`public/frames/mobile/`), caps canvas DPR at `1.25`, adapts the portrait camera crop (`portraitCenter()` in `AjarHero.tsx`) so the keyhole, figure, and orb stay framed, and lets you tap the final doorway once to lean close and once to step through.
+* **Visual safety:** No gore, and the lantern flicker is capped so it never strobes faster than ~2 Hz.
+* **Reduced motion:** Visitors with `prefers-reduced-motion: reduce` get steady scroll tracking, no lens splitting/jolts, no camera shake on the slam, and calmer transitions.
+* **No WebGL2 fallback:** Falls back cleanly to a 2D canvas scrub if WebGL2 is unavailable.
+
+---
+
+## Project structure
+
+```text
 src/
-├── App.tsx               the film, then the case file
-├── fonts.ts              IM Fell English + SC (Fontsource)
-├── styles.css            everything visual
+├── App.tsx                 Act I (AjarHero) -> Act II (Archive)
+├── fonts.ts                Self-hosted IM Fell English + SC
+├── styles.css              Film stage, preloader, whisper & HUD styling
 ├── hero/
-│   ├── AjarHero.tsx      the loop: scroll → film time → frame, light, words, orb
-│   ├── config.ts         beat map, chapters, lines, whispers, darkness curve, orb position
-│   ├── shaders.ts        the lantern, the figure, the reflection, eyes, the orb's eye, fear, floods, finish
-│   ├── Renderer.ts       WebGL2 setup
-│   ├── FrameStore.ts     progressive frame loading
-│   └── sound.ts          the house and the fear, synthesised
+│   ├── AjarHero.tsx        Scroll beat loop, pointer lantern, whisper swaps, idle detection
+│   ├── config.ts           BEATS, CHAPTERS, WHISPERS (text -> alt), TENSION, HEAVY, darkAt()
+│   ├── shaders.ts          WebGL2 fragment shader (lantern, figure, reflection, eyes, orb, fear)
+│   ├── Renderer.ts         WebGL2 program & texture management
+│   ├── FrameStore.ts       Multi-pass WebP loader & nearest-frame fallback
+│   └── sound.ts            Procedural Web Audio engine (zero audio files)
 ├── archive/
-│   ├── Archive.tsx       the case file, the folio bar, the house's hum
-│   ├── Burn.tsx          VII — the burn and the register
-│   ├── fonts.ts          blackletter, Old Standard TT, Special Elite
-│   ├── FrontPage.tsx     VIII — the newspaper and the red pen
-│   ├── Darkroom.tsx      IX — the tape and the prints on the wire
-│   ├── FloorPlan.tsx     X — the blueprint, the sum, Room 13
-│   ├── Witnesses.tsx     XI — the desk and the red thread
-│   ├── Rules.tsx         XII — the pinned card
-│   ├── FinalDoor.tsx     XIII — line ten, the eyes, the slam
-│   └── archive.css       the case file's styles
-└── lib/scroll.ts         shared scroll helpers
+│   ├── Archive.tsx         Case file wrapper, folio bar (VII–XIII), ambient hum
+│   ├── Burn.tsx            VII  — White burn & the 9-name visitors' register
+│   ├── FrontPage.tsx       VIII — The Ashgrove Evening Herald (March 3, 1931)
+│   ├── Darkroom.tsx        IX   — Safelight wire & developing prints
+│   ├── FloorPlan.tsx       X    — 1929 surveyor's blueprint & 12 + 1 = 13
+│   ├── Witnesses.tsx       XI   — Desk documents & live red thread
+│   ├── Rules.tsx           XII  — Pinned door card & rewriting Rule 5
+│   ├── FinalDoor.tsx       XIII — Real-time clock entry, eyes in the gap, door slam & rewind
+│   ├── fonts.ts            UnifrakturMaguntia, Old Standard TT, Special Elite
+│   └── archive.css         Case file paper, ink, blueprint, and darkroom styles
+└── lib/scroll.ts           Shared scroll-to-CSS-variable observer
 
-public/archive/           newspaper photo, family portrait, keyhole, film stills
-public/frames/            359 × WebP (desktop 1280px, mobile 720px) + manifest.json
-source/film.mp4           the joined film (29.9 s)
-source/scenes/            the three Gemini clips: corridor, drowned room, library
+public/
+├── frames/                 359 × WebP (desktop 1280px, mobile 720px) + manifest.json
+├── archive/                Newspaper halftone, Pryce family portrait, keyhole, film stills
+└── poster.webp             Opening still behind the preloader
+
+source/
+├── film.mp4                Joined 29.92s film
+└── scenes/                 Three seamless clips: corridor, drowned room, library
 ```
 
-## Make it yours
+---
 
-| Change | Where |
+## Customise
+
+| What to change | Where |
 |:---|:---|
-| The lines at each pause | `LINES` in `src/hero/config.ts` |
-| How tense each moment is | `TENSION` in `src/hero/config.ts` |
-| Where the scroll gets heavy | `HEAVY` in `src/hero/config.ts` |
-| Words hidden in the dark (and what they change into) | `WHISPERS` (`text`, `alt`) in `src/hero/config.ts` |
-| Words in the water | `REFLECTION` in `src/hero/config.ts` |
-| How dark each moment is | `darkAt()` in `src/hero/config.ts` |
-| Pause timing, scroll length | `BEATS`, `TRACK_VH` in `src/hero/config.ts` |
-| Title and tagline | `.aj__end` in `src/hero/AjarHero.tsx` |
-| The prints in the darkroom | `PRINTS` in `src/archive/Darkroom.tsx` |
-| The rooms on the blueprint | `WALLS`, `LABELS` in `src/archive/FloorPlan.tsx` |
-| The rules | `RULES` in `src/archive/Rules.tsx` |
-| The names in the register | `VISITORS` in `src/archive/Burn.tsx` |
+| Paused lines (`Look closer.`, `It was never locked.`, etc.) | `LINES` in `src/hero/config.ts` |
+| Whispers in the dark & what they mutate into | `WHISPERS` (`text`, `alt`) in `src/hero/config.ts` |
+| Words mirrored in the drowned room | `REFLECTION` in `src/hero/config.ts` |
+| Fear tension curve & heavy-door resistance | `TENSION` & `HEAVY` in `src/hero/config.ts` |
+| Darkness curve across the film | `darkAt()` in `src/hero/config.ts` |
+| Beat timings & scroll track length | `BEATS` & `TRACK_VH` in `src/hero/config.ts` |
+| Visitors in the register | `VISITORS` in `src/archive/Burn.tsx` |
+| Darkroom prints | `PRINTS` in `src/archive/Darkroom.tsx` |
+| Blueprint rooms & annotations | `WALLS` & `LABELS` in `src/archive/FloorPlan.tsx` |
+| Pinned door rules | `RULES` in `src/archive/Rules.tsx` |
+
+---
 
 ## Credits
 
 | Role | Credit |
 |:---|:---|
 | **Design & code** | Alok Yadav · [github.com/MVPAlok](https://github.com/MVPAlok) |
-| **Film** | Three Gemini clips, each generated from the last frame of the one before, joined without a cut |
-| **Photographs** | The house, the family portrait and the keyhole, generated with Gemini |
-| **Type** | IM Fell English, IM Fell English SC, UnifrakturMaguntia, Old Standard TT, Special Elite (SIL Open Font License / Apache 2.0) |
-#   a j a r - h o u s e  
- 
+| **Film** | Three Gemini clips, each generated from the last frame of the one before and joined seamlessly |
+| **Archive photographs** | The Ashgrove Lane house, the Pryce family portrait, and the keyhole, generated with Gemini |
+| **Typography** | IM Fell English, IM Fell English SC, UnifrakturMaguntia, Old Standard TT, Special Elite (SIL Open Font License / Apache 2.0) |
