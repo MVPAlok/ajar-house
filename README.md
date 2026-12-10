@@ -221,7 +221,7 @@ All fonts are **self-hosted** via `@fontsource/*` packages—no external font re
 
 <img src="docs/mobile-strip.jpg" alt="ajar on mobile (390×844): corridor, drowned room, orb, visitor register, blueprint, and final doorway" width="100%"/>
 
-- **Phones:** Loads the 720px frame set (`public/frames/mobile/`), caps canvas DPR at `1.25`, pans a portrait camera crop (`portraitCenter()` in `AjarHero.tsx`) to follow the keyhole, figure, and orb, lets the lantern wander softly between touches, and uses a two-tap interaction on the final doorway (first tap draws closer and reveals the eyes; second tap slams the door).
+- **Phones:** Uses the full `1280px` frame set by default (falling back to `720px` `public/frames/mobile/` only when *Save-Data* is enabled), renders up to `2×` DPR, pans a portrait camera crop (`portraitCenter()` in `AjarHero.tsx`) to follow the keyhole, figure, and orb, lets the lantern wander softly between touches, and uses a two-tap interaction on the final doorway (first tap draws closer and reveals the eyes; second tap slams the door).
 - **Visual safety:** Zero gore, and the lantern's sputter is rate-limited so it never strobes faster than ~2 Hz.
 - **Reduced motion:** Visitors with `prefers-reduced-motion: reduce` get steady scroll tracking, no lantern flicker cuts, no lens split/jolts, no screen shake on the door slam, and gentler transitions.
 - **No WebGL2 fallback:** Falls back cleanly to a 2D `<canvas>` scrub if WebGL2 is unavailable.

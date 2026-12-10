@@ -79,8 +79,8 @@ export function AjarHero() {
     let cancelled = false, raf = 0, store: FrameStore | null = null, gl: Renderer | null = null;
     const track = trackRef.current!, stage = stageRef.current!, canvas = canvasRef.current!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.75);
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     try {
       gl = new Renderer(canvas);
@@ -170,7 +170,7 @@ export function AjarHero() {
     loadManifest().then((m) => {
       if (cancelled) return;
       if (!m) return setEmpty(true);
-      store = new FrameStore(m.count, small ? "mobile" : "desktop", (n, total) => {
+      store = new FrameStore(m.count, saveData ? "mobile" : "desktop", (n, total) => {
         if (cancelled) return;
         setLoaded(n / Math.ceil(total / 8));
         if (n >= Math.ceil(total / 8)) setReady(true);
