@@ -125,6 +125,16 @@ void main() {
     col = acc / 8.;
   } else {
     col = texture(u_frame, vuv).rgb;
+    vec2 tx = 1. / u_videoRes;
+    vec3 blur4 = (
+      texture(u_frame, vuv + vec2(0., -tx.y)).rgb +
+      texture(u_frame, vuv + vec2(0.,  tx.y)).rgb +
+      texture(u_frame, vuv + vec2(-tx.x, 0.)).rgb +
+      texture(u_frame, vuv + vec2( tx.x, 0.)).rgb
+    ) * .25;
+    float up = max(u_res.x / u_videoRes.x, u_res.y / u_videoRes.y);
+    float sharpAmt = clamp((up - .8) * .35, .18, .48);
+    col = clamp(col + (col - blur4) * sharpAmt, 0., 1.);
   }
   if (u_fear > .01) {
     col.r = mix(col.r, texture(u_frame, vuv + ca).r, .9);
@@ -133,9 +143,8 @@ void main() {
 
   // halation
   vec3 glow = textureLod(u_frame, vuv, 4.5).rgb;
-  vec3 glow2 = textureLod(u_frame, vuv, 6.).rgb;
   float gl = dot(glow, vec3(.3, .59, .11));
-  col += (glow * smoothstep(.45, 1., gl) * .35 + glow2 * .12) * vec3(1., .82, .62);
+  col += glow * smoothstep(.42, 1., gl) * .38 * vec3(1., .82, .62);
 
   // ── the hall's lamps die one by one (before the darkness is applied, so they lose their own light)
   if (u_lampsOut > .001) {
@@ -287,7 +296,7 @@ void main() {
   float inner = mix(.3, .12, u_breath.x * breath);
   col *= mix(.5 - u_breath.x * .35, 1., smoothstep(1.15, inner + .2, r));
   col = col / (1. + col * .18);
-  col += (hash(gl_FragCoord.xy + fract(u_time * 7.) * 91.) - .5) * (.045 + u_fear * .04);
+  col += (hash(gl_FragCoord.xy + fract(u_time * 7.) * 91.) - .5) * (.026 + u_fear * .035);
   col = pow(max(col, 0.), vec3(1.02, 1., .97));
   col *= 1. - u_black;
 
